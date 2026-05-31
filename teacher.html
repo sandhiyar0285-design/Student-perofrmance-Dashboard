@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stuper | Teacher Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js" defer></script>
+</head>
+<body data-page="teacher">
+    <header class="app-header">
+        <div>
+            <p class="eyebrow">Teacher workspace</p>
+            <h1>Class Analytics</h1>
+        </div>
+        <div class="header-actions">
+            <button type="button" class="ghost-button" id="logoutButton">Logout</button>
+        </div>
+    </header>
+
+    <main class="app-layout">
+        <section class="summary-grid" aria-label="Class summary">
+            <article class="stat-card accent-blue">
+                <span>Total Students</span>
+                <strong id="totalRecords">0</strong>
+            </article>
+            <article class="stat-card accent-green">
+                <span>Class Average</span>
+                <strong id="averageMarks">0</strong>
+            </article>
+            <article class="stat-card accent-coral">
+                <span>Weak Students</span>
+                <strong id="bestScore">0</strong>
+            </article>
+            <article class="stat-card accent-gold">
+                <span>Attendance Avg</span>
+                <strong id="excellentCount">0</strong>
+            </article>
+        </section>
+
+        <section class="panel full-panel">
+            <div class="toolbar">
+                <div>
+                    <p class="eyebrow">Records control</p>
+                    <h2>Student database</h2>
+                </div>
+                <button type="button" class="ghost-button" id="exportButton">Export CSV</button>
+            </div>
+
+            <div class="filter-grid">
+                <label>
+                    Search
+                    <input type="search" id="searchInput" placeholder="Name, email, subject">
+                </label>
+                <label>
+                    Grade
+                    <select id="gradeFilter">
+                        <option value="">All grades</option>
+                        <option value="Excellent">Excellent</option>
+                        <option value="Good">Good</option>
+                        <option value="Average">Average</option>
+                        <option value="Needs Focus">Needs Focus</option>
+                    </select>
+                </label>
+                <label>
+                    Class
+                    <select id="classFilter">
+                        <option value="">All classes</option>
+                    </select>
+                </label>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Class</th>
+                            <th>Subject</th>
+                            <th>Marks</th>
+                            <th>Attendance</th>
+                            <th>Grade</th>
+                            <th>Risk</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recordsTable"></tbody>
+                </table>
+                <p class="empty-state" id="tableEmpty">No matching records found.</p>
+            </div>
+        </section>
+
+        <section class="content-grid">
+            <article class="panel chart-panel">
+                <div class="panel-heading">
+                    <p class="eyebrow">Class trend</p>
+                    <h2>Marks by student</h2>
+                </div>
+                <div class="chart-frame">
+                    <canvas id="performanceChart" aria-label="Student marks chart"></canvas>
+                </div>
+                <p class="empty-state" id="chartEmpty">Records will appear here after students add marks.</p>
+            </article>
+
+            <article class="panel">
+                <div class="panel-heading">
+                    <p class="eyebrow">Quick edit</p>
+                    <h2>Update selected record</h2>
+                </div>
+                <form id="studentForm" class="stacked-form">
+                    <input type="hidden" id="editId">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" placeholder="Student name">
+
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="name@example.com">
+
+                    <label for="className">Class</label>
+                    <input type="text" id="className" placeholder="Class">
+
+                    <label for="subject">Subject</label>
+                    <input type="text" id="subject" placeholder="Subject">
+
+                    <label for="marks">Marks</label>
+                    <input type="number" id="marks" min="0" max="100" placeholder="0 - 100">
+
+                    <label for="attendance">Attendance %</label>
+                    <input type="number" id="attendance" min="0" max="100" placeholder="0 - 100">
+
+                    <p class="form-message" id="formMessage" role="status"></p>
+                    <div class="button-row">
+                        <button type="submit" class="primary-button" id="saveRecordButton">Save Changes</button>
+                        <button type="button" class="ghost-button" id="cancelEditButton">Clear</button>
+                    </div>
+                </form>
+            </article>
+        </section>
+
+        <section class="panel insight-panel">
+            <div class="toolbar">
+                <div>
+                    <p class="eyebrow">Decision support</p>
+                    <h2>Class risk radar</h2>
+                </div>
+                <span class="risk-badge" id="riskBadge">No data</span>
+            </div>
+            <div class="insight-grid">
+                <div class="risk-meter" aria-label="Class risk meter">
+                    <span id="riskMeter"></span>
+                </div>
+                <ul class="insight-list" id="insightList"></ul>
+            </div>
+        </section>
+
+        <section class="content-grid leaderboard-section">
+            <article class="panel">
+                <div class="panel-heading">
+                    <p class="eyebrow">Leaderboard</p>
+                    <h2>Top 5 performers</h2>
+                </div>
+                <ol class="leaderboard" id="leaderboardList"></ol>
+            </article>
+
+            <article class="panel badge-panel">
+                <div class="panel-heading">
+                    <p class="eyebrow">Achievement engine</p>
+                    <h2>Class badges</h2>
+                </div>
+                <div class="badge-grid" id="badgeGrid"></div>
+            </article>
+        </section>
+
+        <section class="chart-grid">
+            <article class="panel chart-panel">
+                <div class="panel-heading">
+                    <p class="eyebrow">Risk visualization</p>
+                    <h2>Academic risk split</h2>
+                </div>
+                <div class="chart-frame compact-chart">
+                    <canvas id="attendanceChart"></canvas>
+                </div>
+            </article>
+            <article class="panel chart-panel">
+                <div class="panel-heading">
+                    <p class="eyebrow">Performance trend</p>
+                    <h2>Average marks by subject</h2>
+                </div>
+                <div class="chart-frame compact-chart">
+                    <canvas id="trendChart"></canvas>
+                </div>
+            </article>
+        </section>
+    </main>
+</body>
+</html>

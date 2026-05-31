@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stuper | Student Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js" defer></script>
+</head>
+<body data-page="student">
+    <header class="app-header">
+        <div>
+            <p class="eyebrow">Student workspace</p>
+            <h1>My Performance</h1>
+        </div>
+        <div class="header-actions">
+            <button type="button" class="ghost-button" id="logoutButton">Logout</button>
+        </div>
+    </header>
+
+    <main class="app-layout">
+        <section class="summary-grid" aria-label="Performance summary">
+            <article class="stat-card accent-blue">
+                <span>Total Subjects</span>
+                <strong id="totalRecords">0</strong>
+            </article>
+            <article class="stat-card accent-green">
+                <span>Average Marks</span>
+                <strong id="averageMarks">0</strong>
+            </article>
+            <article class="stat-card accent-coral">
+                <span>Best Score</span>
+                <strong id="bestScore">0</strong>
+            </article>
+            <article class="stat-card accent-gold">
+                <span>Overall Grade</span>
+                <strong id="overallGrade">-</strong>
+            </article>
+        </section>
+
+        <section class="content-grid">
+            <article class="panel">
+                <div class="panel-heading">
+                    <p class="eyebrow">Record entry</p>
+                    <h2>Add subject marks</h2>
+                </div>
+                <form id="studentForm" class="stacked-form">
+                    <input type="hidden" id="editId">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" placeholder="Your full name">
+
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="name@example.com">
+
+                    <label for="className">Class</label>
+                    <input type="text" id="className" placeholder="Example: BCA Final Year">
+
+                    <label for="subject">Subject</label>
+                    <input type="text" id="subject" placeholder="Example: Web Development">
+
+                    <label for="marks">Marks</label>
+                    <input type="number" id="marks" min="0" max="100" placeholder="0 - 100">
+
+                    <label for="attendance">Attendance %</label>
+                    <input type="number" id="attendance" min="0" max="100" placeholder="0 - 100">
+
+                    <p class="form-message" id="formMessage" role="status"></p>
+                    <div class="button-row">
+                        <button type="submit" class="primary-button" id="saveRecordButton">Add Record</button>
+                        <button type="button" class="ghost-button" id="cancelEditButton" hidden>Cancel</button>
+                    </div>
+                </form>
+            </article>
+
+            <article class="panel chart-panel">
+                <div class="panel-heading">
+                    <p class="eyebrow">Visual insight</p>
+                    <h2>Subject performance</h2>
+                </div>
+                <div class="chart-frame">
+                    <canvas id="performanceChart" aria-label="Marks chart"></canvas>
+                </div>
+                <p class="empty-state" id="chartEmpty">Add marks to generate your chart.</p>
+            </article>
+        </section>
+
+        <section class="content-grid">
+            <article class="panel goal-panel">
+                <div class="panel-heading">
+                    <p class="eyebrow">Goal tracker</p>
+                    <h2>Target percentage</h2>
+                </div>
+                <form id="goalForm" class="goal-form">
+                    <input type="number" id="goalInput" min="1" max="100" placeholder="Set target %">
+                    <button type="submit" class="primary-button">Save Goal</button>
+                </form>
+                <div class="progress-block">
+                    <div class="progress-meta">
+                        <span>Progress</span>
+                        <strong id="goalProgressText">0%</strong>
+                    </div>
+                    <div class="goal-progress"><span id="goalProgressBar"></span></div>
+                </div>
+            </article>
+
+            <article class="panel badge-panel">
+                <div class="panel-heading">
+                    <p class="eyebrow">Achievements</p>
+                    <h2>Auto badges</h2>
+                </div>
+                <div class="badge-grid" id="badgeGrid"></div>
+            </article>
+        </section>
+
+        <section class="panel insight-panel">
+            <div class="toolbar">
+                <div>
+                    <p class="eyebrow">Smart guidance</p>
+                    <h2>Personal improvement plan</h2>
+                </div>
+                <span class="risk-badge" id="riskBadge">No data</span>
+            </div>
+            <div class="insight-grid">
+                <div class="risk-meter" aria-label="Academic risk meter">
+                    <span id="riskMeter"></span>
+                </div>
+                <ul class="insight-list" id="insightList"></ul>
+            </div>
+        </section>
+
+        <section class="chart-grid">
+            <article class="panel chart-panel">
+                <div class="panel-heading">
+                    <p class="eyebrow">Attendance analytics</p>
+                    <h2>Attendance split</h2>
+                </div>
+                <div class="chart-frame compact-chart">
+                    <canvas id="attendanceChart"></canvas>
+                </div>
+            </article>
+            <article class="panel chart-panel">
+                <div class="panel-heading">
+                    <p class="eyebrow">Progress line</p>
+                    <h2>Marks trend</h2>
+                </div>
+                <div class="chart-frame compact-chart">
+                    <canvas id="trendChart"></canvas>
+                </div>
+            </article>
+        </section>
+
+        <section class="panel full-panel">
+            <div class="toolbar">
+                <div>
+                    <p class="eyebrow">Saved records</p>
+                    <h2>Your score history</h2>
+                </div>
+                <button type="button" class="ghost-button" id="exportButton">Export CSV</button>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Class</th>
+                            <th>Subject</th>
+                            <th>Marks</th>
+                            <th>Attendance</th>
+                            <th>Grade</th>
+                            <th>Risk</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recordsTable"></tbody>
+                </table>
+                <p class="empty-state" id="tableEmpty">No records yet.</p>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

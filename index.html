@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stuper | Login</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body class="auth-page" data-page="login">
+    <main class="auth-shell">
+        <section class="auth-hero" aria-label="Project introduction">
+            <p class="eyebrow">Student performance system</p>
+            <h1>Stuper</h1>
+            <p class="hero-copy">A dark academic dashboard for role-based performance tracking, smart improvement insights, class risk analysis, and report export.</p>
+            <div class="hero-metrics" aria-label="Application highlights">
+                <span><strong>2</strong> Roles</span>
+                <span><strong>100%</strong> Local</span>
+                <span><strong>Risk</strong> Radar</span>
+            </div>
+        </section>
+
+        <section class="login-panel" aria-labelledby="loginTitle">
+            <div class="panel-heading">
+                <p class="eyebrow">Choose your portal</p>
+                <h2 id="loginTitle">Teacher login</h2>
+            </div>
+
+            <div class="role-switch" aria-label="Login role">
+                <button type="button" class="role-card active" data-role="teacher">
+                    <span>Teacher</span>
+                    <small>Class analytics and records control</small>
+                </button>
+                <button type="button" class="role-card" data-role="student">
+                    <span>Student</span>
+                    <small>Marks entry and personal progress</small>
+                </button>
+            </div>
+
+            <form id="loginForm" class="stacked-form">
+                <input type="hidden" id="loginRole" value="teacher">
+                <label for="username">Username</label>
+                <input type="text" id="username" autocomplete="username" placeholder="teacher">
+
+                <label for="password">Password</label>
+                <div class="password-field">
+                    <input type="password" id="password" autocomplete="current-password" placeholder="Enter password">
+                    <button type="button" class="ghost-button compact" id="togglePassword">Show</button>
+                </div>
+
+                <p class="form-message" id="loginMessage" role="status"></p>
+                <button type="submit" class="primary-button">Login</button>
+            </form>
+
+            <div class="demo-credentials">
+                <p>Demo accounts</p>
+                <span><strong>Teacher:</strong> teacher / admin123</span>
+                <span><strong>Student:</strong> student1 / 1234 or student2 / 1234</span>
+                <button type="button" class="ghost-button" id="loadDemoData">Load demo data</button>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
